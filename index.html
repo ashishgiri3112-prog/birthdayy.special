@@ -1,0 +1,185 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise ❤️</title>
+
+<!-- Handwritten font -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Pacifico', cursive;}
+
+body{
+  overflow:hidden;
+  background:pink;
+}
+
+/* PAGE BASE */
+.page{
+  position:absolute;
+  top:0;
+  left:100%;
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  transition:0.8s;
+}
+
+.page.active{left:0;}
+.page.exit{left:-100%;}
+
+/* BUTTON */
+button{
+  margin-top:30px;
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  font-size:18px;
+  cursor:pointer;
+  background:#ff4d88;
+  color:white;
+}
+
+/* FLOATING HEARTS + BALLOONS */
+.floating{
+  position:absolute;
+  bottom:-50px;
+  animation:float 10s linear infinite;
+  font-size:24px;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-120vh);opacity:0;}
+}
+
+/* PAGE 5 SLOW HEARTS */
+.slow .floating{
+  animation-duration:18s;
+}
+
+/* COLLAGE */
+.collage{
+  display:grid;
+  grid-template-columns:repeat(2,150px);
+  gap:10px;
+}
+.collage img{
+  width:160px;
+  height:160px;
+  border-radius:16px;
+  object-fit:cover;
+}
+
+/* VIDEO */
+video{
+  width: 260px;
+  border-radius:600px;
+}
+/* PAGE 6 SOFT BG */
+.soft-bg{
+  background:linear-gradient(120deg,#ffd6e8,#ffeef6);
+  animation:bgmove 10s infinite alternate;
+}
+@keyframes bgmove{
+  0%{background-position:left;}
+  100%{background-position:right;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="music.mp3"loop></audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>🎉 Happiest Birthday 🎉</h1>
+  <h2>My Favorite Person ❤️</h2>
+  <button onclick="goToPage(2)">Next ➡️</button>
+</div>
+
+<!-- PAGE 2 COLLAGE -->
+<div class="page" id="page2">
+  <h2>Memories 📸</h2>
+  <div class="collage">
+    <img src="img.jpg">
+    <img src="img2.jpg">
+    <img src="img3.jpg">
+    <img src="img4.jpg">
+  </div>
+  <button onclick="goToPage(3)">Next ➡️</button>
+</div>
+
+<!-- PAGE 3 VIDEO -->
+<div class="page" id="page3">
+  <h2>For You 🎥</h2>
+  <video controls>
+    <source src="video1.mp4" type="video/mp4">
+  </video>
+  <button onclick="goToPage(4)">Next ➡️</button>
+</div>
+
+<!-- PAGE 4 ROMANTIC TEXT -->
+<div class="page" id="page4">
+  <p>
+    Happiest birthday my favorite person ❤️  
+    you already know how much I love you,  
+    I love you to the moon 🌙  
+    with you friendship never feels forced,  
+    it feels easy, safe and real.  
+    You understand me without long explanations.  
+    Love you lots.  
+  </p>
+  <h3>— Always Yours 💕</h3>
+  <button onclick="goToPage(5)">Next ➡️</button>
+</div>
+
+<!-- PAGE 5 HEART MESSAGES -->
+<div class="page slow" id="page5">
+  <h2>Little Messages 💖</h2>
+
+  <div class="floating" style="left:10%">❤️ Always you</div>
+  <div class="floating" style="left:30%">💌 My safe place</div>
+  <div class="floating" style="left:50%">💕 Forever us</div>
+  <div class="floating" style="left:70%">🌸 You matter</div>
+  <div class="floating" style="left:90%">💖 Love you</div>
+
+  <!-- ✅ NEXT BUTTON FIXED -->
+  <button onclick="goToPage(6)">Next ➡️</button>
+</div>
+
+<!-- PAGE 6 HANDWRITTEN LETTER -->
+<div class="page soft-bg" id="page6">
+  <p style="width:80%;font-size:20px;line-height:1.8;">
+    I don’t know when it happened exactly, but somewhere between our random talks,
+    small fights, late replies, and quiet moments, you became really important to me.
+    Tumhare saath everything feels real — no pretending.
+    Bas tumhara saath hi kaafi lagta hai.
+    When I imagine my days ahead, tum naturally unmein fit ho jaati ho.
+    I love you, today, tomorrow, and forever. ❤️
+  </p>
+</div>
+
+<script>
+function goToPage(page){
+  const pages=document.querySelectorAll(".page");
+  pages.forEach(p=>p.classList.remove("active","exit"));
+  pages.forEach((p,i)=>{ if(i<page-1) p.classList.add("exit"); });
+  document.getElementById("page"+page).classList.add("active");
+  document.getElementById("music").play();
+}
+</script>
+
+</body>
+</html>
